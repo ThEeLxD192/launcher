@@ -1,0 +1,27 @@
+[package]
+name = "launcher"
+version = "0.1.0"
+edition = "2024"
+description = "App launcher for Hyprland: apps, windows and a calculator on a layer-shell surface (egui)"
+license = "MIT"
+
+[dependencies]
+# UI: egui on a layer-shell surface, through the backend shared with
+# stickynotes (~/Repositories/egui-wayland)
+egui = { version = "0.38", features = ["default_fonts"] }
+egui-wayland = { path = "../egui-wayland" }
+smithay-client-toolkit = "0.21.1"
+rustix = { version = "1", features = ["fs"] }
+
+# App
+log = "0.4"
+env_logger = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+nucleo-matcher = "0.3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+resvg = { version = "0.45", default-features = false }
+
+[profile.release]
+lto = "thin"
+strip = true
