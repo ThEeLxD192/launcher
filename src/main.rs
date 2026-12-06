@@ -14,10 +14,8 @@
 //! LAUNCHER_TIMING=1 prints how long the first frame took.
 
 mod apps;
-mod icons;
 mod ipc;
 mod search;
-mod theme;
 mod usage;
 
 use egui::Align2;
@@ -42,12 +40,14 @@ use smithay_client_toolkit::shell::wlr_layer::Layer;
 use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
-use theme::pt;
+use egui_wayland::theme::pt;
 use egui_wayland::Application;
 use egui_wayland::DispatchToken;
 use egui_wayland::EguiSurfaceState;
 use egui_wayland::WaylandEvent;
+use egui_wayland::icons;
 use egui_wayland::snapshot;
+use egui_wayland::theme;
 use usage::Usage;
 
 const CARD_WIDTH: f32 = 600.0;
