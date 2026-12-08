@@ -57,6 +57,7 @@ const ROW_HEIGHT: f32 = 46.0;
 const SPACING: f32 = 8.0;
 
 const USAGE: &str = "usage: launcher                         open it, or close the open one
+       launcher --version               print the version
        launcher --snapshot <file.png> [query]   draw it off screen";
 
 /// What wakes the main loop.
@@ -305,6 +306,10 @@ fn main() {
         }
         ["-h" | "--help"] => {
             println!("{USAGE}");
+            return;
+        }
+        ["-V" | "--version"] => {
+            println!("launcher {}", env!("CARGO_PKG_VERSION"));
             return;
         }
         _ => {
