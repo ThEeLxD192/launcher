@@ -1,6 +1,6 @@
 //! App launcher for Hyprland: apps, open windows and a calculator, drawn
 //! with egui on a wlr-layer-shell surface (no Hyprland rules needed). It
-//! does not depend on the Quickshell bar: it works when the bar is down.
+//! does not depend on the bar: it works when the bar is down.
 //!
 //! One process per opening: `launcher` shows it, and it exits when closed
 //! (Esc, a click outside, after launching something, or running `launcher`
@@ -261,7 +261,7 @@ fn run(action: Action) {
         }
     };
     if let Err(e) = command.spawn() {
-        eprintln!("launcher-proto: {e}");
+        eprintln!("launcher: {e}");
     }
 }
 
@@ -345,7 +345,7 @@ fn main() {
         &app.qh,
         app.compositor_state.create_surface(&app.qh),
         Layer::Overlay,
-        Some("launcher-prototype-rust"),
+        Some("launcher"),
         None,
     );
     // The whole monitor, transparent: the card is drawn in it, and a click
@@ -369,7 +369,9 @@ fn main() {
 
     let mut first_frame = true;
     loop {
-        let token = match rx.recv_timeout(Duration::from_millis(100)) {
+        // Waits for events; only a test run has a deadline to check.
+        let wait = if deadline.is_some() { Duration::from_millis(100) } else { Duration::from_secs(3600) };
+        let token = match rx.recv_timeout(wait) {
             Ok(LoopEvent::Wayland(token)) => token,
             Ok(LoopEvent::Close) => break,
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
